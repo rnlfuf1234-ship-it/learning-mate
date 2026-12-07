@@ -123,6 +123,7 @@ form{display:flex;flex-direction:column;gap:18px}
 .opt{position:relative;display:block}
 .opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .opt span{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:13.5px;font-weight:500;background:var(--paper);white-space:nowrap}
+.opt small{font-size:11px;font-weight:400;opacity:.75}
 .opt input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:700}
 .box{border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
 .box.sem{background:var(--red-soft)}
@@ -239,15 +240,23 @@ form{display:flex;flex-direction:column;gap:18px}
       <form id="form" novalidate>
         <div class="box sem">
           <h3>스파르타 무료 세미나 일정</h3>
-          <div class="f"><span class="lab">날짜<span class="req">*</span></span>
+          <p class="note" style="text-align:left;margin:0">4번 중 편한 날 하루 · 회당 20명 모집</p>
+          <div class="f"><span class="lab">참석할 날짜<span class="req">*</span></span>
             <div class="opts even">
-              <label class="opt"><input type="radio" name="date" id="date-1" value="12월 9일(수)"><span>12월 9일 (수)</span></label>
-              <label class="opt"><input type="radio" name="date" id="date-2" value="12월 16일(수)"><span>12월 16일 (수)</span></label>
+              <label class="opt"><input type="radio" name="date" id="date-1" value="12월 28일(월)"><span>① 12월 28일 (월)<br><small>오후 1시</small></span></label>
+              <label class="opt"><input type="radio" name="date" id="date-2" value="12월 30일(수)"><span>② 12월 30일 (수)<br><small>오후 1시</small></span></label>
+            </div>
+            <div class="opts even">
+              <label class="opt"><input type="radio" name="date" id="date-3" value="1월 5일(화)"><span>③ 1월 5일 (화)<br><small>오후 1시</small></span></label>
+              <label class="opt"><input type="radio" name="date" id="date-4" value="1월 6일(수)"><span>④ 1월 6일 (수)<br><small>오후 1시</small></span></label>
             </div></div>
-          <div class="f"><span class="lab">시간<span class="req">*</span></span>
+        </div>
+        <div class="box sem">
+          <h3>본강의 희망 반 <span style="font-weight:500;color:var(--muted)">· 1월 13일 시작</span></h3>
+          <div class="f"><span class="lab">듣고 싶은 반<span class="req">*</span></span>
             <div class="opts even">
-              <label class="opt"><input type="radio" name="time" id="time-1" value="오후 1시~3시"><span>오후 1시~3시</span></label>
-              <label class="opt"><input type="radio" name="time" id="time-2" value="저녁 7시~9시"><span>저녁 7시~9시</span></label>
+              <label class="opt"><input type="radio" name="klass" id="klass-1" value="주간반(수 13~17시)"><span>주간반<br>수요일 1~5시</span></label>
+              <label class="opt"><input type="radio" name="klass" id="klass-2" value="주말반(일 13~17시)"><span>주말반<br>일요일 1~5시</span></label>
             </div></div>
         </div>
         <div class="f"><label for="name">이름<span class="req">*</span></label><input type="text" id="name" name="name" placeholder="성함을 적어 주세요" autocomplete="name"></div>
@@ -261,20 +270,20 @@ form{display:flex;flex-direction:column;gap:18px}
             </div></div>
         </div>
         <div class="f"><label for="job">현 직종<span class="req">*</span></label><input type="text" id="job" name="job" placeholder="예) 회사원, 자영업, 대표"></div>
-        <div class="f"><span class="lab">기업 연차<span class="req">*</span></span>
-          <div class="opts">
-            <label class="opt"><input type="radio" name="stage" id="stage-0" value="예비"><span>예비</span></label>
-            <label class="opt"><input type="radio" name="stage" id="stage-1" value="3년 미만"><span>3년 미만</span></label>
-            <label class="opt"><input type="radio" name="stage" id="stage-2" value="3년 이상 7년 미만"><span>3년 이상 7년 미만</span></label>
-            <label class="opt"><input type="radio" name="stage" id="stage-3" value="7년 이상"><span>7년 이상</span></label>
+        <div class="f"><span class="lab">창업 여부<span class="req">*</span></span>
+          <div class="opts even">
+            <label class="opt"><input type="radio" name="stage" id="stage-0" value="예비창업"><span>예비창업<br><small>아직 사업자 없음</small></span></label>
+            <label class="opt"><input type="radio" name="stage" id="stage-1" value="기창업"><span>기창업<br><small>사업자 있음</small></span></label>
           </div></div>
         <div class="box co" id="co" hidden>
           <h3>기업 정보</h3>
           <div class="f"><label for="company">기업명<span class="req">*</span></label><input type="text" id="company" name="company" placeholder="예) 주식회사 플레이업"></div>
           <div class="two">
-            <div class="f"><label for="sales">작년 매출<span class="opt-l">(선택)</span></label><div class="unit"><input type="number" id="sales" name="sales" placeholder="예) 3" min="0" step="0.1" inputmode="decimal"><span>억 원</span></div></div>
-            <div class="f"><label for="insured">4대보험 가입자<span class="opt-l">(선택)</span></label><div class="unit"><input type="number" id="insured" name="insured" placeholder="예) 5" min="0" inputmode="numeric"><span>명</span></div></div>
+            <div class="f"><label for="years">업력<span class="req">*</span></label><div class="unit"><input type="number" id="years" name="years" placeholder="예) 3" min="0" max="99" step="0.5" inputmode="decimal"><span>년</span></div></div>
+            <div class="f"><label for="sales">작년 매출액<span class="req">*</span></label><div class="unit"><input type="number" id="sales" name="sales" placeholder="예) 3" min="0" step="0.1" inputmode="decimal"><span>억 원</span></div></div>
           </div>
+          <p class="note" style="text-align:left">1년이 안 됐으면 업력 0, 매출이 아직 없으면 0으로 적어 주세요.</p>
+          <div class="f"><label for="insured">4대보험 가입자<span class="opt-l">(선택)</span></label><div class="unit"><input type="number" id="insured" name="insured" placeholder="예) 5" min="0" inputmode="numeric"><span>명</span></div></div>
           <div class="f"><label for="service">서비스<span class="opt-l">(선택)</span></label><textarea id="service" name="service" maxlength="200" placeholder="어떤 서비스·제품인지 한두 줄로 적어 주세요"></textarea></div>
         </div>
         <label class="agree"><input type="checkbox" id="agree" name="agree"> 개인정보 수집·이용에 동의합니다<span class="req">*</span></label>
@@ -299,7 +308,7 @@ form{display:flex;flex-direction:column;gap:18px}
 <script>
 (function(){
   // 운영 설정: 신청 내용을 받을 주소와 카카오톡 채널 주소를 넣으면 바로 연결됩니다.
-  var CONFIG={ SUBMIT_URL:"https://script.google.com/macros/s/AKfycbzvAQYytDYrZ1jO67jxpUK9q7ZWGV2SJ3T-A5D1F2m5jUavMOa652owY2s2tcDGaPaV/exec", KAKAO_URL:"", DEADLINE:"2026-12-20T23:59:59+09:00" };
+  var CONFIG={ SUBMIT_URL:"https://script.google.com/macros/s/AKfycbw8kVfKkaeYnqXHCXyG8H6cAzfH2EvCsnoGlSVrtgQUzMzcigl0Nl_P6yqkDvtEudrM/exec", KAKAO_URL:"", DEADLINE:"2026-12-20T23:59:59+09:00" };
   var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
   var dim=$("#dim"), bar=$("#bar"), form=$("#form"), co=$("#co"), err=$("#err");
   var viewForm=$("#view-form"), viewDone=$("#view-done"), lastFocus=null;
@@ -361,7 +370,7 @@ form{display:flex;flex-direction:column;gap:18px}
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!dim.hidden) close(); });
 
   // 기업 연차에 따라 기업 정보 칸 펼치기
-  $$('input[name="stage"]').forEach(function(r){ r.addEventListener("change",function(){ co.hidden = (r.value==="예비"); }); });
+  $$('input[name="stage"]').forEach(function(r){ r.addEventListener("change",function(){ co.hidden = (r.value!=="기창업"); }); });
 
   // 연락처 자동 하이픈
   $("#phone").addEventListener("input",function(e){
@@ -372,26 +381,30 @@ form{display:flex;flex-direction:column;gap:18px}
   function val(name){ var c=form.querySelector('input[name="'+name+'"]:checked'); return c?c.value:""; }
   function check(d){
     if(!d.date) return ["세미나 날짜를 골라 주세요","#date-1"];
-    if(!d.time) return ["세미나 시간을 골라 주세요","#time-1"];
+    if(!d.klass) return ["본강의 희망 반을 골라 주세요","#klass-1"];
     if(d.name.length<2) return ["이름을 적어 주세요","#name"];
     if(!/^01\d-\d{3,4}-\d{4}$/.test(d.phone)) return ["연락처를 010-0000-0000 형식으로 적어 주세요","#phone"];
     if(!(Number(d.age)>=14&&Number(d.age)<=99)) return ["나이를 숫자로 적어 주세요","#age"];
     if(!d.gender) return ["성별을 골라 주세요","#gender-m"];
     if(!d.job) return ["현 직종을 적어 주세요","#job"];
-    if(!d.stage) return ["기업 연차를 골라 주세요","#stage-0"];
-    if(d.stage!=="예비"&&!d.company) return ["기업명을 적어 주세요","#company"];
+    if(!d.stage) return ["예비창업인지 기창업인지 골라 주세요","#stage-0"];
+    if(d.stage==="기창업"){
+      if(!d.company) return ["기업명을 적어 주세요","#company"];
+      if(d.years===""||!(Number(d.years)>=0)) return ["업력을 숫자로 적어 주세요 (1년 미만은 0)","#years"];
+      if(d.sales===""||!(Number(d.sales)>=0)) return ["작년 매출액을 숫자로 적어 주세요 (없으면 0)","#sales"];
+    }
     if(!d.agree) return ["개인정보 수집·이용에 동의해 주세요","#agree"];
     return null;
   }
   form.addEventListener("submit",function(e){
     e.preventDefault();
-    var d={ date:val("date"), time:val("time"), name:$("#name").value.trim(), phone:$("#phone").value.trim(), age:$("#age").value.trim(), gender:val("gender"),
-      job:$("#job").value.trim(), stage:val("stage"), company:$("#company").value.trim(), sales:$("#sales").value.trim(), insured:$("#insured").value.trim(),
+    var d={ course:"러닝메이트", date:val("date"), time:"오후 1시", klass:val("klass"), name:$("#name").value.trim(), phone:$("#phone").value.trim(), age:$("#age").value.trim(), gender:val("gender"),
+      job:$("#job").value.trim(), stage:val("stage"), company:$("#company").value.trim(), years:$("#years").value.trim(), sales:$("#sales").value.trim(), insured:$("#insured").value.trim(),
       service:$("#service").value.trim(), agree:$("#agree").checked, at:new Date().toISOString() };
     var bad=check(d);
     if(bad){ err.textContent=bad[0]; err.hidden=false; var el=$(bad[1]); if(el){ el.focus({preventScroll:true}); el.scrollIntoView({block:"center"}); } return; }
     err.hidden=true;
-    if(d.stage==="예비"){ d.company=d.sales=d.insured=d.service=""; }
+    if(d.stage!=="기창업"){ d.company=d.years=d.sales=d.insured=d.service=""; }
     function done(){
       $("#done-pre").hidden = !!CONFIG.SUBMIT_URL;
       $("#done-slot").textContent=d.date+" "+d.time;

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>쿠팡파트너스 강의 신청</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* 쿠팡파트너스 강의 신청서 한 장. 폰 폭 한 줄 기둥(최대 430px), 러닝 메이트 신청 팝업과 같은 칸 모양. */
+:root{
+  --ink:#0B0A0F; --red:#E5232E; --red-soft:#FEF0F0; --paper:#FFFFFF; --soft:#F4F4F6;
+  --line:#DEDEE3; --muted:#6B6B74; --hint:#A8A8B3; --stage:#17161B;
+  --font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+[hidden]{display:none !important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--stage);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5}
+.col{max-width:430px;margin:0 auto;background:var(--paper);min-height:100vh}
+.top{background:var(--ink);color:var(--paper);padding:34px 22px 30px;text-align:center;
+  background-image:radial-gradient(120% 70% at 50% 115%,rgba(229,35,46,.45),transparent 70%)}
+.top .tag{display:inline-block;background:var(--red);border-radius:999px;font-size:12.5px;font-weight:700;padding:6px 14px}
+.top h1{margin:14px 0 0;font-size:26px;font-weight:900;line-height:1.35;text-wrap:balance}
+.top p{margin:10px 0 0;font-size:13.5px;color:#C4C4CC}
+.plan{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px;text-align:left}
+.plan li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;font-size:13px;color:#DEDEE3}
+.plan b{display:block;color:var(--paper);font-size:14px;margin-bottom:2px}
+.sheet{padding:24px 20px 40px;display:flex;flex-direction:column;gap:18px}
+form{display:flex;flex-direction:column;gap:18px}
+.f{display:flex;flex-direction:column;gap:7px;min-width:0}
+.f > label,.f > .lab{font-size:13px;font-weight:700}
+.req{color:var(--red);margin-left:3px}
+.opt-l{color:var(--hint);font-weight:400;font-size:11.5px;margin-left:4px}
+.sheet input[type=text],.sheet input[type=tel],.sheet input[type=number],.sheet textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:13px 14px;font:500 15px var(--font);color:var(--ink);background:var(--paper)}
+.sheet textarea{min-height:84px;resize:vertical}
+.sheet ::placeholder{color:var(--hint);font-weight:400}
+.sheet button:focus-visible,.sheet input:focus-visible,.sheet textarea:focus-visible,.opt input:focus-visible+span{outline:3px solid #7aa7ff;outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.unit{position:relative}
+.unit input{padding-right:52px !important}
+.unit span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--muted)}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts.even .opt{flex:1 1 0}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:11px 8px;font-size:13.5px;font-weight:500;background:var(--paper)}
+.opt small{font-size:11px;font-weight:400;opacity:.75}
+.opt input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:700}
+.box{border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.box.sem{background:var(--red-soft)}
+.box.co{background:var(--soft)}
+.box h3{margin:0;font-size:13px;font-weight:900;color:var(--red)}
+.agree{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
+.agree input{width:20px;height:20px;accent-color:var(--red);margin:0}
+.go{background:var(--red);color:var(--paper);border:0;border-radius:14px;font:900 16px var(--font);padding:16px;cursor:pointer}
+.go:disabled{opacity:.6}
+.note{margin:0;text-align:center;font-size:12px;color:var(--muted)}
+.err{margin:0;font-size:13px;font-weight:700;color:var(--red)}
+.done{align-items:center;text-align:center;gap:14px;padding-top:48px}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--red);color:var(--paper);font-size:30px;font-weight:900;display:grid;place-items:center}
+.done h2{margin:0;font-size:22px;font-weight:900}
+.done p{margin:0;font-size:14px;color:var(--muted)}
+.done .slot{font-size:16px;font-weight:900;color:var(--ink)}
+.foot{padding:0 20px 36px;text-align:center;font-size:12px;color:var(--muted)}
+.foot a{color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+<main class="col">
+  <header class="top">
+    <span class="tag">무료 세미나 신청</span>
+    <h1>쿠팡파트너스 강의</h1>
+    <p>본강의 전에 먼저 들어 보는 무료 세미나입니다</p>
+    <ul class="plan">
+      <li><b>1회 무료 세미나</b>12월 29일(화) · 12월 31일(목) 오후 1시~3시 · 회당 20명 모집</li>
+      <li><b>본강의 · 1월 7일 시작</b>주간반 오후 1시~4시 · 야간반 저녁 7시~9시 · 주말반 일정 미정</li>
+    </ul>
+  </header>
+
+  <div class="sheet" id="view-form">
+    <form id="form" novalidate>
+      <div class="box sem">
+        <h3>무료 세미나 일정</h3>
+        <p class="note" style="text-align:left">오후 1시~3시 · 회당 20명 모집</p>
+        <div class="f"><span class="lab">참석할 날짜<span class="req">*</span></span>
+          <div class="opts even">
+            <label class="opt"><input type="radio" name="date" id="date-1" value="12월 29일(화)"><span>12월 29일 (화)</span></label>
+            <label class="opt"><input type="radio" name="date" id="date-2" value="12월 31일(목)"><span>12월 31일 (목)</span></label>
+          </div></div>
+      </div>
+      <div class="box sem">
+        <h3>본강의 희망 반 <span style="font-weight:500;color:var(--muted)">· 1월 7일 시작</span></h3>
+        <div class="f"><span class="lab">듣고 싶은 반<span class="req">*</span></span>
+          <div class="opts even">
+            <label class="opt"><input type="radio" name="klass" id="klass-1" value="주간반(13~16시)"><span>주간반<br><small>오후 1~4시</small></span></label>
+            <label class="opt"><input type="radio" name="klass" id="klass-2" value="야간반(19~21시)"><span>야간반<br><small>저녁 7~9시</small></span></label>
+            <label class="opt"><input type="radio" name="klass" id="klass-3" value="주말반(일정 미정)"><span>주말반<br><small>일정 미정</small></span></label>
+          </div></div>
+      </div>
+      <div class="f"><label for="name">이름<span class="req">*</span></label><input type="text" id="name" name="name" placeholder="성함을 적어 주세요" autocomplete="name"></div>
+      <div class="f"><label for="phone">연락처<span class="req">*</span></label><input type="tel" id="phone" name="phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel"></div>
+      <div class="two">
+        <div class="f"><label for="age">나이<span class="req">*</span></label><div class="unit"><input type="number" id="age" name="age" placeholder="예) 35" min="14" max="99" inputmode="numeric"><span>세</span></div></div>
+        <div class="f"><span class="lab">성별<span class="req">*</span></span>
+          <div class="opts even">
+            <label class="opt"><input type="radio" name="gender" id="gender-m" value="남"><span>남</span></label>
+            <label class="opt"><input type="radio" name="gender" id="gender-f" value="여"><span>여</span></label>
+          </div></div>
+      </div>
+      <div class="f"><label for="job">현 직종<span class="req">*</span></label><input type="text" id="job" name="job" placeholder="예) 회사원, 자영업, 대표"></div>
+      <div class="f"><span class="lab">창업 여부<span class="req">*</span></span>
+        <div class="opts even">
+          <label class="opt"><input type="radio" name="stage" id="stage-0" value="예비창업"><span>예비창업<br><small>아직 사업자 없음</small></span></label>
+          <label class="opt"><input type="radio" name="stage" id="stage-1" value="기창업"><span>기창업<br><small>사업자 있음</small></span></label>
+        </div></div>
+      <div class="box co" id="co" hidden>
+        <h3>기업 정보</h3>
+        <div class="f"><label for="company">기업명<span class="req">*</span></label><input type="text" id="company" name="company" placeholder="예) 주식회사 플레이업"></div>
+        <div class="two">
+          <div class="f"><label for="years">업력<span class="req">*</span></label><div class="unit"><input type="number" id="years" name="years" placeholder="예) 3" min="0" max="99" step="0.5" inputmode="decimal"><span>년</span></div></div>
+          <div class="f"><label for="sales">작년 매출액<span class="req">*</span></label><div class="unit"><input type="number" id="sales" name="sales" placeholder="예) 3" min="0" step="0.1" inputmode="decimal"><span>억 원</span></div></div>
+        </div>
+        <p class="note" style="text-align:left">1년이 안 됐으면 업력 0, 매출이 아직 없으면 0으로 적어 주세요.</p>
+        <div class="f"><label for="service">판매 상품·서비스<span class="opt-l">(선택)</span></label><textarea id="service" name="service" maxlength="200" placeholder="무엇을 파는지 한두 줄로 적어 주세요"></textarea></div>
+      </div>
+      <label class="agree"><input type="checkbox" id="agree" name="agree"> 개인정보 수집·이용에 동의합니다<span class="req">*</span></label>
+      <p class="note" style="text-align:left">수집 항목: 위에 적은 내용 · 목적: 세미나 안내와 상담 · 보관: 모집 종료 후 파기</p>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button type="submit" class="go">무료 세미나 신청하기</button>
+      <p class="note">신청만으로 본강의에 등록되지 않습니다. 세미나를 듣고 결정하세요.</p>
+    </form>
+  </div>
+
+  <div class="sheet done" id="view-done" hidden>
+    <div class="ok">✓</div>
+    <h2>신청이 접수됐습니다</h2>
+    <p class="slot" id="done-slot"></p>
+    <p>장소와 준비물을 적어 주신 번호로 문자 드리겠습니다.</p>
+  </div>
+
+  <p class="foot">주최 <a href="https://www.playup-partners.com" target="_blank" rel="noopener">플레이업파트너스</a> · 서울 서초구 효령로 418, 3층</p>
+</main>
+
+<script>
+(function(){
+  var SUBMIT_URL="https://script.google.com/macros/s/AKfycbw8kVfKkaeYnqXHCXyG8H6cAzfH2EvCsnoGlSVrtgQUzMzcigl0Nl_P6yqkDvtEudrM/exec";
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var form=$("#form"), co=$("#co"), err=$("#err");
+  $$('input[name="stage"]').forEach(function(r){ r.addEventListener("change",function(){ co.hidden = (r.value!=="기창업"); }); });
+  $("#phone").addEventListener("input",function(e){
+    var d=e.target.value.replace(/\D/g,"").slice(0,11);
+    e.target.value = d.length<4 ? d : d.length<8 ? d.slice(0,3)+"-"+d.slice(3) : d.slice(0,3)+"-"+d.slice(3,7)+"-"+d.slice(7);
+  });
+  function val(name){ var c=form.querySelector('input[name="'+name+'"]:checked'); return c?c.value:""; }
+  function check(d){
+    if(!d.date) return ["세미나 날짜를 골라 주세요","#date-1"];
+    if(!d.klass) return ["본강의 희망 반을 골라 주세요","#klass-1"];
+    if(d.name.length<2) return ["이름을 적어 주세요","#name"];
+    if(!/^01\d-\d{3,4}-\d{4}$/.test(d.phone)) return ["연락처를 010-0000-0000 형식으로 적어 주세요","#phone"];
+    if(!(Number(d.age)>=14&&Number(d.age)<=99)) return ["나이를 숫자로 적어 주세요","#age"];
+    if(!d.gender) return ["성별을 골라 주세요","#gender-m"];
+    if(!d.job) return ["현 직종을 적어 주세요","#job"];
+    if(!d.stage) return ["예비창업인지 기창업인지 골라 주세요","#stage-0"];
+    if(d.stage==="기창업"){
+      if(!d.company) return ["기업명을 적어 주세요","#company"];
+      if(d.years===""||!(Number(d.years)>=0)) return ["업력을 숫자로 적어 주세요 (1년 미만은 0)","#years"];
+      if(d.sales===""||!(Number(d.sales)>=0)) return ["작년 매출액을 숫자로 적어 주세요 (없으면 0)","#sales"];
+    }
+    if(!d.agree) return ["개인정보 수집·이용에 동의해 주세요","#agree"];
+    return null;
+  }
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var d={ course:"쿠팡파트너스", date:val("date"), time:"오후 1시~3시", klass:val("klass"), name:$("#name").value.trim(), phone:$("#phone").value.trim(),
+      age:$("#age").value.trim(), gender:val("gender"), job:$("#job").value.trim(), stage:val("stage"), company:$("#company").value.trim(),
+      years:$("#years").value.trim(), sales:$("#sales").value.trim(), insured:"", service:$("#service").value.trim(), agree:$("#agree").checked };
+    var bad=check(d);
+    if(bad){ err.textContent=bad[0]; err.hidden=false; var el=$(bad[1]); if(el){ el.focus({preventScroll:true}); el.scrollIntoView({block:"center"}); } return; }
+    err.hidden=true;
+    if(d.stage!=="기창업"){ d.company=d.years=d.sales=d.service=""; }
+    var btn=form.querySelector('[type="submit"]'), label=btn.textContent;
+    if(btn.disabled) return; btn.disabled=true; btn.textContent="신청 저장 중…";
+    function done(){ $("#done-slot").textContent=d.date+" "+d.time; $("#view-form").hidden=true; $("#view-done").hidden=false; window.scrollTo(0,0); }
+    function fail(){ err.textContent="저장이 안 됐습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."; err.hidden=false; err.scrollIntoView({block:"center"}); }
+    fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify(d)})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(j&&j.ok) done(); else fail(); })
+      .catch(fail)
+      .then(function(){ btn.disabled=false; btn.textContent=label; });
+  });
+})();
+</script>
+</body>
+</html>
