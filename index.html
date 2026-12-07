@@ -125,6 +125,27 @@ form{display:flex;flex-direction:column;gap:18px}
 .opt span{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:13.5px;font-weight:500;background:var(--paper);white-space:nowrap}
 .opt small{font-size:11px;font-weight:400;opacity:.75}
 .opt input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:700}
+/* 세미나 날짜 달력: 첫 세미나가 든 주 일요일부터 마지막 세미나가 든 주 토요일까지 */
+.cal{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 10px 8px}
+.cal-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 4px 10px}
+.cal-head b{font-size:14px;font-weight:900}
+.cal-head span{font-size:11.5px;color:var(--muted)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal-wd{font-size:11px;font-weight:700;color:var(--muted);padding-bottom:4px}
+.cal-wd.sun{color:var(--red)}
+.cal-d{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;border-radius:10px;font-size:13.5px;color:var(--hint);border:1.5px solid transparent}
+.cal-d i{position:absolute;top:2px;left:0;right:0;font-style:normal;font-size:9.5px;font-weight:700;color:var(--muted)}
+.cal-d.slot{color:var(--red);background:var(--red-soft);border-color:var(--red);font-weight:900;cursor:pointer}
+.cal-d.slot i{color:var(--red)}
+.cal-d.slot small{display:block;font-size:10px;font-weight:700;line-height:1.2;margin-top:1px}
+.cal-d.slot input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.cal-d.slot.sel{background:var(--red);color:var(--paper)}
+.cal-d.slot.sel i{color:var(--paper)}
+.cal-d.slot:has(input:focus-visible){outline:3px solid #7aa7ff;outline-offset:2px}
+.cal-d.slot.past{border-style:dashed;opacity:.45;cursor:not-allowed}
+.cal-pick{margin:2px 0 0;font-size:13px;font-weight:700;color:var(--muted)}
+.cal-pick.on{color:var(--ink)}
+.cal-pick.on b{color:var(--red)}
 .box{border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
 .box.sem{background:var(--red-soft)}
 .box.co{background:var(--soft)}
@@ -240,16 +261,10 @@ form{display:flex;flex-direction:column;gap:18px}
       <form id="form" novalidate>
         <div class="box sem">
           <h3>스파르타 무료 세미나 일정</h3>
-          <p class="note" style="text-align:left;margin:0">4번 중 편한 날 하루 · 회당 20명 모집</p>
+          <p class="note" style="text-align:left;margin:0">빨간 날 중 편한 날 하루 · 회당 20명 모집</p>
           <div class="f"><span class="lab">참석할 날짜<span class="req">*</span></span>
-            <div class="opts even">
-              <label class="opt"><input type="radio" name="date" id="date-1" value="12월 28일(월)"><span>① 12월 28일 (월)<br><small>오후 1시</small></span></label>
-              <label class="opt"><input type="radio" name="date" id="date-2" value="12월 30일(수)"><span>② 12월 30일 (수)<br><small>오후 1시</small></span></label>
-            </div>
-            <div class="opts even">
-              <label class="opt"><input type="radio" name="date" id="date-3" value="1월 5일(화)"><span>③ 1월 5일 (화)<br><small>오후 1시</small></span></label>
-              <label class="opt"><input type="radio" name="date" id="date-4" value="1월 6일(수)"><span>④ 1월 6일 (수)<br><small>오후 1시</small></span></label>
-            </div></div>
+            <div class="cal" data-slots='[{"d":"2026-12-28","s":"13:00","e":"15:00"},{"d":"2026-12-30","s":"13:00","e":"15:00"},{"d":"2027-01-05","s":"13:00","e":"15:00"},{"d":"2027-01-06","s":"13:00","e":"15:00"}]'></div>
+            <p class="cal-pick" aria-live="polite">달력에서 날짜를 눌러 주세요</p></div>
         </div>
         <div class="box sem">
           <h3>본강의 희망 반 <span style="font-weight:500;color:var(--muted)">· 1월 13일 시작</span></h3>
@@ -310,6 +325,47 @@ form{display:flex;flex-direction:column;gap:18px}
   // 운영 설정: 신청 내용을 받을 주소와 카카오톡 채널 주소를 넣으면 바로 연결됩니다.
   var CONFIG={ SUBMIT_URL:"https://script.google.com/macros/s/AKfycbw8kVfKkaeYnqXHCXyG8H6cAzfH2EvCsnoGlSVrtgQUzMzcigl0Nl_P6yqkDvtEudrM/exec", KAKAO_URL:"", DEADLINE:"2027-01-13T13:00:00+09:00" };
   var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  // 세미나 날짜 달력 만들기: 날짜를 누르면 그날 시간까지 아래에 보여 준다
+  (function(){
+    var WD=["일","월","화","수","목","금","토"], n=0;
+    function hm(t){ var h=+t.split(":")[0], m=t.split(":")[1]; return (h<12?"오전 ":"오후 ")+(h>12?h-12:h)+"시"+(m!=="00"?" "+(+m)+"분":""); }
+    function ymd(s){ var p=s.split("-"); return new Date(+p[0],+p[1]-1,+p[2]); }
+    Array.prototype.forEach.call(document.querySelectorAll(".cal"),function(cal){
+      var slots=JSON.parse(cal.getAttribute("data-slots")), map={};
+      slots.forEach(function(s){ map[s.d]=s; });
+      var first=ymd(slots[0].d), last=ymd(slots[slots.length-1].d);
+      var start=new Date(first); start.setDate(start.getDate()-start.getDay());
+      var end=new Date(last); end.setDate(end.getDate()+(6-end.getDay()));
+      var y1=first.getFullYear(), m1=first.getMonth()+1, y2=last.getFullYear(), m2=last.getMonth()+1;
+      var title = (y1===y2&&m1===m2) ? y1+"년 "+m1+"월" : (y1===y2 ? y1+"년 "+m1+"월 ~ "+m2+"월" : y1+"년 "+m1+"월 ~ "+y2+"년 "+m2+"월");
+      var h='<div class="cal-head"><b>'+title+'</b><span>빨간 날 = 세미나</span></div><div class="cal-grid">';
+      WD.forEach(function(w,i){ h+='<span class="cal-wd'+(i===0?' sun':'')+'">'+w+'</span>'; });
+      for(var d=new Date(start), k=0; d<=end; d.setDate(d.getDate()+1), k++){
+        var key=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+        var mon=(k===0||d.getDate()===1)?'<i>'+(d.getMonth()+1)+'월</i>':'';
+        var s=map[key];
+        if(s){
+          n++;
+          var label=(d.getMonth()+1)+"월 "+d.getDate()+"일("+WD[d.getDay()]+")", time=hm(s.s)+"~"+hm(s.e).replace("오후 ","").replace("오전 ","");
+          var past=new Date(s.d+"T"+s.s+":00+09:00").getTime()<Date.now();
+          h+='<label class="cal-d slot'+(past?' past':'')+'">'+mon+'<input type="radio" name="date" id="date-'+n+'" value="'+label+'" data-time="'+time+'"'+(past?' disabled':'')+' aria-label="'+label+' '+time+(past?' 지난 일정':'')+'">'+d.getDate()+'<small>'+(past?'지남':hm(s.s).replace("오후 ","").replace("오전 ",""))+'</small></label>';
+        } else {
+          h+='<span class="cal-d" aria-hidden="true">'+mon+d.getDate()+'</span>';
+        }
+      }
+      cal.innerHTML=h+'</div>';
+      var pick=cal.parentNode.querySelector(".cal-pick"), form=cal.closest("form");
+      function show(){
+        var c=cal.querySelector('input[name="date"]:checked');
+        Array.prototype.forEach.call(cal.querySelectorAll(".cal-d.slot"),function(l){ l.classList.toggle("sel", l.querySelector("input")===c); });
+        if(c){ pick.className="cal-pick on"; pick.innerHTML='선택한 날짜 <b>'+c.value+' '+c.getAttribute("data-time")+'</b>'; }
+        else { pick.className="cal-pick"; pick.textContent="달력에서 날짜를 눌러 주세요"; }
+      }
+      cal.addEventListener("change",show);
+      if(form) form.addEventListener("reset",function(){ setTimeout(show,0); });
+    });
+  })();
+  function dateTime(){ var c=document.querySelector('.cal input[name="date"]:checked'); return c?c.getAttribute("data-time"):""; }
   var dim=$("#dim"), bar=$("#bar"), form=$("#form"), co=$("#co"), err=$("#err");
   var viewForm=$("#view-form"), viewDone=$("#view-done"), lastFocus=null;
 
@@ -409,7 +465,7 @@ form{display:flex;flex-direction:column;gap:18px}
   }
   form.addEventListener("submit",function(e){
     e.preventDefault();
-    var d={ course:"러닝메이트", date:val("date"), time:"오후 1시", klass:val("klass"), name:$("#name").value.trim(), phone:$("#phone").value.trim(), age:$("#age").value.trim(), gender:val("gender"),
+    var d={ course:"러닝메이트", date:val("date"), time:dateTime(), klass:val("klass"), name:$("#name").value.trim(), phone:$("#phone").value.trim(), age:$("#age").value.trim(), gender:val("gender"),
       job:$("#job").value.trim(), stage:val("stage"), company:$("#company").value.trim(), years:$("#years").value.trim(), sales:$("#sales").value.trim(), insured:$("#insured").value.trim(),
       service:$("#service").value.trim(), agree:$("#agree").checked, at:new Date().toISOString() };
     var bad=check(d);
