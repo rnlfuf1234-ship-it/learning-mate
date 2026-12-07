@@ -297,9 +297,9 @@ form{display:flex;flex-direction:column;gap:18px}
             <div class="f"><label for="years">업력<span class="req">*</span></label><div class="unit"><input type="number" id="years" name="years" placeholder="예) 3" min="0" max="99" step="0.5" inputmode="decimal"><span>년</span></div></div>
             <div class="f"><label for="sales">작년 매출액<span class="req">*</span></label><div class="unit"><input type="number" id="sales" name="sales" placeholder="예) 3" min="0" step="0.1" inputmode="decimal"><span>억 원</span></div></div>
           </div>
-          <p class="note" style="text-align:left">1년이 안 됐으면 업력 0, 매출이 아직 없으면 0으로 적어 주세요.</p>
-          <div class="f"><label for="insured">4대보험 가입자<span class="opt-l">(선택)</span></label><div class="unit"><input type="number" id="insured" name="insured" placeholder="예) 5" min="0" inputmode="numeric"><span>명</span></div></div>
-          <div class="f"><label for="service">서비스<span class="opt-l">(선택)</span></label><textarea id="service" name="service" maxlength="200" placeholder="어떤 서비스·제품인지 한두 줄로 적어 주세요"></textarea></div>
+          <div class="f"><label for="insured">4대보험 가입자<span class="req">*</span></label><div class="unit"><input type="number" id="insured" name="insured" placeholder="예) 5" min="0" step="1" inputmode="numeric"><span>명</span></div></div>
+          <p class="note" style="text-align:left">1년이 안 됐으면 업력 0, 매출이 아직 없으면 0, 4대보험 가입자가 없으면 0으로 적어 주세요.</p>
+          <div class="f"><label for="service">서비스<span class="req">*</span></label><textarea id="service" name="service" maxlength="200" placeholder="어떤 서비스·제품인지 한두 줄로 적어 주세요"></textarea></div>
         </div>
         <label class="agree"><input type="checkbox" id="agree" name="agree"> 개인정보 수집·이용에 동의합니다<span class="req">*</span></label>
         <p class="note" style="text-align:left">수집 항목: 위에 적은 내용 · 목적: 세미나 안내와 상담 · 보관: 모집 종료 후 파기</p>
@@ -459,6 +459,8 @@ form{display:flex;flex-direction:column;gap:18px}
       if(!d.company) return ["기업명을 적어 주세요","#company"];
       if(d.years===""||!(Number(d.years)>=0)) return ["업력을 숫자로 적어 주세요 (1년 미만은 0)","#years"];
       if(d.sales===""||!(Number(d.sales)>=0)) return ["작년 매출액을 숫자로 적어 주세요 (없으면 0)","#sales"];
+      if(d.insured===""||!(Number(d.insured)>=0)) return ["4대보험 가입자 수를 숫자로 적어 주세요 (없으면 0)","#insured"];
+      if(!d.service) return ["어떤 서비스인지 적어 주세요","#service"];
     }
     if(!d.agree) return ["개인정보 수집·이용에 동의해 주세요","#agree"];
     return null;
