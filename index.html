@@ -162,6 +162,13 @@ form{display:flex;flex-direction:column;gap:18px}
 .done .slot{font-size:16px;font-weight:900;color:var(--ink)}
 .done .close{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:14px;font:700 15px var(--font);padding:15px;cursor:pointer;color:var(--ink)}
 .done .pre{font-size:12px;color:var(--muted);background:var(--soft);border-radius:10px;padding:10px 12px}
+/* 참여보증금 안내와 결제 버튼 */
+.dep{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid var(--red);border-radius:14px;padding:14px 16px;background:var(--paper)}
+.dep b{display:block;font-size:14px;font-weight:900}
+.dep small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.dep strong{font-size:18px;font-weight:900;color:var(--red);white-space:nowrap}
+.done .pay{display:block;width:100%;box-sizing:border-box;background:var(--red);color:var(--paper);border-radius:14px;font:900 16px var(--font);padding:16px;text-decoration:none}
+.done .pay-note{font-size:12.5px;color:var(--muted);background:var(--soft);border-radius:10px;padding:10px 12px;text-align:left;line-height:1.6}
 </style>
 
 <main class="col" id="top">
@@ -303,15 +310,19 @@ form{display:flex;flex-direction:column;gap:18px}
         </div>
         <label class="agree"><input type="checkbox" id="agree" name="agree"> 개인정보 수집·이용에 동의합니다<span class="req">*</span></label>
         <p class="note" style="text-align:left">수집 항목: 위에 적은 내용 · 목적: 세미나 안내와 상담 · 보관: 모집 종료 후 파기</p>
+        <div class="dep"><div><b>참여보증금</b><small>강의 수강을 마치면 전액 돌려드립니다</small></div><strong>10,000원</strong></div>
         <p class="err" id="err" role="alert" hidden></p>
-        <button type="submit" class="go">무료 세미나 신청하기</button>
-        <p class="note">신청만으로 등록되지 않습니다. 0강을 듣고 결정하세요.</p>
+        <button type="submit" class="go">신청하고 보증금 결제하기</button>
+        <p class="note">세미나는 무료입니다. 보증금은 결제 후 수강을 마치면 환급됩니다.</p>
       </form>
     </div>
     <div id="view-done" class="done" style="display:flex;flex-direction:column" hidden>
       <div class="ok">✓</div>
-      <h2>신청이 접수됐습니다</h2>
+      <h2>신청서가 저장됐습니다</h2>
       <p class="slot" id="done-slot"></p>
+      <p>참여보증금 10,000원을 결제하면 신청이 끝납니다.</p>
+      <a class="pay" id="pay-link" href="#" target="_top" rel="noopener">보증금 10,000원 결제하기</a>
+      <p class="pay-note">결제할 때 주문자 이름과 연락처를 신청서와 같게 적어 주세요(<span id="pay-who"></span>). 회원가입 없이 비회원 주문으로 결제할 수 있습니다. 강의 수강을 마치면 보증금을 전액 돌려드립니다.</p>
       <p>장소와 준비물을 적어 주신 번호로 문자 드리겠습니다.</p>
       <p class="pre" id="done-pre" hidden>미리보기 화면입니다. 신청 내용이 아직 저장되지 않습니다.</p>
       <button type="button" class="close js-close">닫기</button>
@@ -323,7 +334,7 @@ form{display:flex;flex-direction:column;gap:18px}
 <script>
 (function(){
   // 운영 설정: 신청 내용을 받을 주소와 카카오톡 채널 주소를 넣으면 바로 연결됩니다.
-  var CONFIG={ SUBMIT_URL:"https://script.google.com/macros/s/AKfycbw8kVfKkaeYnqXHCXyG8H6cAzfH2EvCsnoGlSVrtgQUzMzcigl0Nl_P6yqkDvtEudrM/exec", KAKAO_URL:"", DEADLINE:"2027-01-13T13:00:00+09:00" };
+  var CONFIG={ SUBMIT_URL:"https://script.google.com/macros/s/AKfycbw8kVfKkaeYnqXHCXyG8H6cAzfH2EvCsnoGlSVrtgQUzMzcigl0Nl_P6yqkDvtEudrM/exec", KAKAO_URL:"", PAY_URL:"https://www.playup-partners.com/shop_view/?idx=10", DEADLINE:"2027-01-13T13:00:00+09:00" };
   var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
   // 세미나 날짜 달력 만들기: 날짜를 누르면 그날 시간까지 아래에 보여 준다
   (function(){
@@ -477,6 +488,8 @@ form{display:flex;flex-direction:column;gap:18px}
     function done(){
       $("#done-pre").hidden = !!CONFIG.SUBMIT_URL;
       $("#done-slot").textContent=d.date+" "+d.time;
+      $("#pay-link").href=CONFIG.PAY_URL;
+      $("#pay-who").textContent=d.name+" · "+d.phone;
       viewForm.hidden=true; viewDone.hidden=false; $("#sheet").scrollTop=0;
       form.reset(); co.hidden=true;
     }
