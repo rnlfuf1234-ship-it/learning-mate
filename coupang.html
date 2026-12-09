@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>쿠팡파트너스 강의 신청</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.className+=" embed";</script>
 <style>
 /* 쿠팡파트너스 강의 신청서 한 장. 폰 폭 한 줄 기둥(최대 430px), 러닝 메이트 신청 팝업과 같은 칸 모양. */
 :root{
@@ -13,6 +14,11 @@
   --font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 }
 [hidden]{display:none !important}
+/* 랜딩 팝업 안에 들어갈 때(?embed=1): 머리·바닥글 숨김 */
+.embed .top,.embed .foot{display:none}
+.embed body{background:#fff}
+.embed .col{min-height:0}
+.embed .sheet{padding-top:16px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--stage);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5}
 .col{max-width:430px;margin:0 auto;background:var(--paper);min-height:100vh}

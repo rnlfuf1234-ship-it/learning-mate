@@ -40,6 +40,18 @@ body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,
 .vc .cp{display:block;margin-top:2.13cqw;font-size:3.47cqw;font-weight:700;line-height:1.4;white-space:pre-line}
 .vhint{margin:3.7cqw 5.333cqw 0;font-size:3.2cqw;color:rgba(255,255,255,.45)}
 /* 영상 창 */
+/* 신청 팝업(아래에서 올라오는 창) */
+.apply{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.apply.on{opacity:1;pointer-events:auto}
+.apply .sh{width:100%;max-width:430px;height:min(92vh,900px);height:min(92dvh,900px);background:#fff;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden;transform:translateY(100%);transition:transform .28s ease}
+.apply.on .sh{transform:none}
+.apply .hd{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:16px 14px 12px 20px;border-bottom:1px solid #EEE;color:#0B0A0F;line-height:1.35}
+.apply .hd div{flex:1;min-width:0}
+.apply .hd b{display:block;font-size:17px;font-weight:900}
+.apply .hd small{display:block;font-size:12.5px;color:#6B6B74;margin-top:2px}
+.apply .hd small em{font-style:normal;color:#E60039;font-weight:700}
+.apply .hd button{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:0;background:#F4F4F6;color:#0B0A0F;font-size:20px;cursor:pointer}
+.apply iframe{flex:1;width:100%;border:0;display:block;background:#fff}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:16px}
 .modal.on{display:flex}
 .modal video{max-height:86vh;max-width:100%;border-radius:14px;background:#000}
@@ -92,6 +104,12 @@ body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,
   <a href="../coupang.html">세미나 자리 예약 →</a>
 </div></div>
 
+<div class="apply" id="apply" role="dialog" aria-modal="true" aria-label="무료 세미나 자리 예약" aria-hidden="true">
+  <div class="sh">
+    <div class="hd"><div><b>무료 세미나 자리 예약</b><small>12.29(화) · 12.31(목) 오후 1~3시 · 예약금 1만 원 <em>참석 시 환급</em></small></div><button type="button" id="apply-x" aria-label="닫기">✕</button></div>
+    <iframe id="apply-f" title="세미나 신청서"></iframe>
+  </div>
+</div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="광고 영상">
   <button class="x" id="mx" aria-label="닫기">✕</button>
   <video id="mv" controls playsinline preload="none"></video>
@@ -127,6 +145,22 @@ body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,
   document.getElementById("mx").addEventListener("click",close);
   modal.addEventListener("click",function(e){ if(e.target===modal) close(); });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&modal.classList.contains("on")) close(); });
+
+  // 신청 팝업: 예약 버튼을 누르면 페이지를 떠나지 않고 아래에서 신청서가 올라온다
+  var ap=document.getElementById("apply"), af=document.getElementById("apply-f"), lastFocus=null;
+  function openApply(){
+    if(!af.getAttribute("src")) af.src="../coupang.html?embed=1";
+    lastFocus=document.activeElement; ap.classList.add("on"); ap.setAttribute("aria-hidden","false");
+    document.documentElement.style.overflow="hidden"; setTimeout(function(){ document.getElementById("apply-x").focus(); },50);
+  }
+  function closeApply(){ ap.classList.remove("on"); ap.setAttribute("aria-hidden","true"); document.documentElement.style.overflow=""; if(lastFocus) lastFocus.focus({preventScroll:true}); }
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="../coupang.html"]'),function(a){
+    a.addEventListener("click",function(e){ e.preventDefault(); openApply(); });
+  });
+  document.getElementById("apply-x").addEventListener("click",closeApply);
+  ap.addEventListener("click",function(e){ if(e.target===ap) closeApply(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&ap.classList.contains("on")) closeApply(); });
+  if(/[#&]apply/.test(location.hash)) openApply();
 
   // 계좌 복사
   var toast=document.getElementById("toast");
