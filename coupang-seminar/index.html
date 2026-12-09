@@ -22,7 +22,14 @@ body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,
 .hot:focus-visible{outline:3px solid #7aa7ff;outline-offset:2px}
 /* 광고 영상 줄 */
 .vids{position:absolute;left:0;right:0;background:#0B0B0D;line-height:1.4}
-.vrow{display:flex;gap:2.667cqw;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 5.333cqw;scrollbar-width:none}
+.vrow{display:flex;gap:2.667cqw;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 5.333cqw;padding:0 5.333cqw;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;cursor:grab}
+.vrow.drag{scroll-snap-type:none;cursor:grabbing}
+.vrow.drag .vc{pointer-events:none}
+.vnav{display:flex;align-items:center;justify-content:space-between;margin:3.7cqw 5.333cqw 0}
+.vnav .vhint{margin:0}
+.vnav .arw{display:flex;gap:2.13cqw}
+.vnav button{width:11.7cqw;height:11.7cqw;min-width:40px;min-height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.vnav button:disabled{opacity:.3;cursor:default}
 .vrow::-webkit-scrollbar{display:none}
 .vc{flex:0 0 40cqw;scroll-snap-align:start;background:none;border:0;padding:0;color:#fff;text-align:left;cursor:pointer;font:inherit}
 .vc .th{position:relative;width:40cqw;aspect-ratio:9/16;border-radius:3.733cqw;overflow:hidden;background:#222}
@@ -59,7 +66,7 @@ body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,
     <a class="hot" href="../coupang.html" aria-label="세미나 자리 예약하기" style="left:5.33%;top:25.125%;width:89.33%;height:1.72%"></a>
     <div class="vids" style="top:57.905%">
       <div class="vrow" id="vrow"></div>
-      <p class="vhint">옆으로 넘겨 보세요 →</p>
+      <div class="vnav"><p class="vhint" id="vcount">1 / 4편 · 옆으로 넘겨 보세요</p><div class="arw"><button type="button" id="vprev" aria-label="이전 영상">‹</button><button type="button" id="vnext" aria-label="다음 영상">›</button></div></div>
     </div>
     <a class="hot" href="../coupang.html" aria-label="세미나 자리 예약하기" style="left:5.33%;top:94.998%;width:89.33%;height:1.663%"></a>
   </div>
@@ -103,6 +110,19 @@ body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,
     b.addEventListener("click",function(){ mv.src="v/ep"+(i+1)+".mp4"; modal.classList.add("on"); mv.play().catch(function(){}); });
     row.appendChild(b);
   });
+  // 넘기기: 화살표, 마우스로 끌기 (폰은 손가락으로 밀기)
+  var prev=document.getElementById("vprev"), next=document.getElementById("vnext"), cnt=document.getElementById("vcount");
+  function step(){ var c=row.querySelector(".vc"); return c? c.getBoundingClientRect().width+(parseFloat(getComputedStyle(row).columnGap)||0) : 160; }
+  function upd(){ var max=row.scrollWidth-row.clientWidth, i=Math.round(row.scrollLeft/step()); prev.disabled=row.scrollLeft<4; next.disabled=row.scrollLeft>max-4; cnt.textContent=(next.disabled?V.length:Math.min(i+1,V.length))+" / "+V.length+"편 · 옆으로 넘겨 보세요"; }
+  prev.addEventListener("click",function(){ row.scrollBy({left:-step(),behavior:"smooth"}); });
+  next.addEventListener("click",function(){ row.scrollBy({left:step(),behavior:"smooth"}); });
+  row.addEventListener("scroll",upd,{passive:true}); window.addEventListener("resize",upd); upd();
+  var sx=0, sl=0, down=false, moved=false;
+  row.addEventListener("pointerdown",function(e){ if(e.pointerType!=="mouse") return; down=true; moved=false; sx=e.clientX; sl=row.scrollLeft; e.preventDefault(); });
+  window.addEventListener("pointermove",function(e){ if(!down) return; var dx=e.clientX-sx; if(Math.abs(dx)>5){ moved=true; row.classList.add("drag"); } if(moved) row.scrollLeft=sl-dx; });
+  window.addEventListener("pointerup",function(){ if(!down) return; down=false; if(moved){ row.classList.remove("drag"); var i=Math.round(row.scrollLeft/step()); row.scrollTo({left:i*step(),behavior:"smooth"}); setTimeout(function(){ moved=false; },0); } });
+  row.addEventListener("click",function(e){ if(moved){ e.stopPropagation(); e.preventDefault(); } },true);
+
   function close(){ mv.pause(); mv.removeAttribute("src"); mv.load(); modal.classList.remove("on"); }
   document.getElementById("mx").addEventListener("click",close);
   modal.addEventListener("click",function(e){ if(e.target===modal) close(); });
