@@ -93,6 +93,20 @@ a.lv-btn{display:inline-block;text-decoration:none}
 .bar-t b em{font-style:normal;color:var(--red);margin-left:6px}
 .bar button{flex:none;background:var(--red);color:var(--paper);border:0;border-radius:999px;font:700 14px var(--font);padding:13px 18px;cursor:pointer}
 
+/* 조기마감: CONFIG.CLOSED 가 true 일 때만 쓴다 */
+.js-open.off{cursor:not-allowed;background:#5B5B65;color:#fff;box-shadow:none}
+.hot.js-open.off{display:grid;place-items:center;font:900 16px var(--font);white-space:nowrap}
+.hot.js-open.off.s{font-size:11px} .hot.js-open.off[style*="top:67.7%"]{border-radius:10px;outline:1px solid #5B5B65}
+.hot.js-open.off::after{content:none}
+.dim.mid{z-index:40;align-items:center;padding:20px}
+.shut{width:100%;max-width:340px;box-sizing:border-box;background:var(--paper);color:var(--ink);border-radius:20px;padding:30px 22px 22px;text-align:center}
+.shut h2{margin:0;font-size:22px;font-weight:900;line-height:1.35}
+.shut p{margin:12px 0 0;font-size:15px;line-height:1.6;word-break:keep-all}
+.shut .ask{font-size:13.5px;color:var(--muted)}
+.shut .ask a{color:var(--ink);font-weight:700}
+.shut .go{width:100%;margin-top:22px}
+.shut .go:focus-visible{outline:3px solid #7aa7ff;outline-offset:2px}
+
 /* 신청 팝업 */
 .dim{position:fixed;inset:0;z-index:30;background:rgba(10,10,14,.62);display:flex;align-items:flex-end;justify-content:center}
 .sheet{width:100%;max-width:430px;max-height:92%;overflow-y:auto;background:var(--paper);border-radius:24px 24px 0 0;
@@ -331,10 +345,20 @@ form{display:flex;flex-direction:column;gap:18px}
   </div>
 </div>
 
+<div class="dim mid" id="shut" hidden>
+  <div class="shut" role="dialog" aria-modal="true" aria-labelledby="shut-title">
+    <h2 id="shut-title">무료 세미나 조기마감</h2>
+    <p>러닝메이트 무료 세미나 신청이<br>조기마감됐습니다.<br>관심 가져 주셔서 감사합니다.</p>
+    <p class="ask">문의 <a href="tel:010-2412-7836">010-2412-7836</a></p>
+    <button type="button" class="go" id="shut-ok">확인</button>
+  </div>
+</div>
+
 <script>
 (function(){
+  // CLOSED: true 면 신청 버튼을 막고 조기마감 팝업을 띄운다. 다시 받으려면 false 로 바꾼다.
   // 운영 설정: 신청 내용을 받을 주소와 카카오톡 채널 주소를 넣으면 바로 연결됩니다.
-  var CONFIG={ SUBMIT_URL:"https://script.google.com/macros/s/AKfycbw8kVfKkaeYnqXHCXyG8H6cAzfH2EvCsnoGlSVrtgQUzMzcigl0Nl_P6yqkDvtEudrM/exec", KAKAO_URL:"", PAY_URL:"https://www.playup-partners.com/shop_view/?idx=10", DEADLINE:"2027-01-13T13:00:00+09:00" };
+  var CONFIG={ CLOSED:true, SUBMIT_URL:"https://script.google.com/macros/s/AKfycbw8kVfKkaeYnqXHCXyG8H6cAzfH2EvCsnoGlSVrtgQUzMzcigl0Nl_P6yqkDvtEudrM/exec", KAKAO_URL:"", PAY_URL:"https://www.playup-partners.com/shop_view/?idx=10", DEADLINE:"2027-01-13T13:00:00+09:00" };
   var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
   // 세미나 날짜 달력 만들기: 날짜를 누르면 그날 시간까지 아래에 보여 준다
   (function(){
@@ -391,14 +415,15 @@ form{display:flex;flex-direction:column;gap:18px}
       { at:"2027-01-06T13:00:00+09:00", what:"마지막 무료 세미나", when:"1/6(수) 오후 1시", label:"마지막 무료 세미나까지" },
       { at:CONFIG.DEADLINE, what:"1기 개강", when:"1/13(수)", label:"1기 개강까지" }
     ];
+    if(CONFIG.CLOSED) STEPS=STEPS.slice(-1);
     var el=$("#dday");
     function p(n){ return (n<10?"0":"")+n; }
     function tick(){
       var now=Date.now(), st=null;
       for(var i=0;i<STEPS.length;i++){ if(new Date(STEPS[i].at).getTime()>now){ st=STEPS[i]; break; } }
-      if(!st){ $("#bar-what").textContent="1기"; $("#bar-when").textContent="개강했습니다"; el.textContent=""; $("#tm-label").textContent="1기가 시작됐습니다"; $("#tm-sub").textContent="2기 소식은 세미나 신청으로 먼저 받으세요"; ["d","h","m","s"].forEach(function(k){ $("#t-"+k).textContent="00"; }); return false; }
+      if(!st){ $("#bar-what").textContent="1기"; $("#bar-when").textContent="개강했습니다"; el.textContent=""; $("#tm-label").textContent="1기가 시작됐습니다"; $("#tm-sub").textContent=CONFIG.CLOSED ? "무료 세미나는 조기마감됐습니다" : "2기 소식은 세미나 신청으로 먼저 받으세요"; ["d","h","m","s"].forEach(function(k){ $("#t-"+k).textContent="00"; }); return false; }
       $("#bar-what").textContent=st.what+" · "+st.when; $("#bar-when").textContent="남은 시간"; $("#tm-label").textContent=st.label;
-      $("#tm-sub").textContent=st.when+" · 회당 20명 · 1기 1월 13일 개강";
+      $("#tm-sub").textContent=CONFIG.CLOSED ? "1기 1월 13일 개강 · 무료 세미나는 조기마감" : st.when+" · 회당 20명 · 1기 1월 13일 개강";
       var left=new Date(st.at).getTime()-now;
       var s=Math.floor(left/1000), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), x=s%60;
       el.textContent=d+"일 "+p(h)+":"+p(m)+":"+p(x);
@@ -436,12 +461,22 @@ form{display:flex;flex-direction:column;gap:18px}
     $$("main > .sec, main > .live").forEach(function(el,i){ if(i<2) return; var r=el.getBoundingClientRect(); if(r.top<window.innerHeight) return; el.classList.add("rv"); ro.observe(el); });
   }
 
-  function onScroll(){ bar.classList.toggle("on", window.scrollY>300 && dim.hidden); }
+  var shut=$("#shut");
+  function onScroll(){ bar.classList.toggle("on", window.scrollY>300 && dim.hidden && shut.hidden); }
   window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
 
-  function open(){ lastFocus=document.activeElement; viewDone.hidden=true; viewForm.hidden=false; err.hidden=true; dim.hidden=false; document.body.style.overflow="hidden"; onScroll(); $("#sheet").scrollTop=0; var f=$("#date-1"); if(f) f.focus({preventScroll:true}); }
+  function open(){ if(CONFIG.CLOSED){ openShut(); return; } lastFocus=document.activeElement; viewDone.hidden=true; viewForm.hidden=false; err.hidden=true; dim.hidden=false; document.body.style.overflow="hidden"; onScroll(); $("#sheet").scrollTop=0; var f=$("#date-1"); if(f) f.focus({preventScroll:true}); }
   function close(){ dim.hidden=true; document.body.style.overflow=""; onScroll(); if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true}); }
   $$(".js-open").forEach(function(b){ b.addEventListener("click",open); });
+  function openShut(){ lastFocus=document.activeElement; shut.hidden=false; document.body.style.overflow="hidden"; onScroll(); $("#shut-ok").focus({preventScroll:true}); }
+  function closeShut(){ shut.hidden=true; document.body.style.overflow=""; onScroll(); if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true}); }
+  $("#shut-ok").addEventListener("click",closeShut);
+  shut.addEventListener("click",function(e){ if(e.target===shut) closeShut(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!shut.hidden) closeShut(); });
+  if(CONFIG.CLOSED){
+    $$(".js-open").forEach(function(b){ var s=b.classList.contains("hot")&&b.offsetWidth<100; b.disabled=true; b.classList.add("off"); if(s) b.classList.add("s"); b.textContent=s?"마감":"조기마감"; b.setAttribute("aria-label","무료 세미나 조기마감"); });
+    openShut();
+  }
   $$(".js-close").forEach(function(b){ b.addEventListener("click",close); });
   $$(".js-kakao").forEach(function(b){ b.addEventListener("click",function(){ if(CONFIG.KAKAO_URL){ var a=document.createElement("a"); a.href=CONFIG.KAKAO_URL; a.target="_blank"; a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove(); } else open(); }); });
   dim.addEventListener("click",function(e){ if(e.target===dim) close(); });
