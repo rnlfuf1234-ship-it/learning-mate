@@ -96,7 +96,7 @@ a.lv-btn{display:inline-block;text-decoration:none}
 /* 조기마감: CONFIG.CLOSED 가 true 일 때만 쓴다 */
 .js-open.off{cursor:not-allowed;background:#5B5B65;color:#fff;box-shadow:none}
 .hot.js-open.off{box-shadow:0 0 0 2px #5B5B65;display:grid;place-items:center;font:900 16px var(--font);white-space:nowrap}
-.hot.js-open.off.s{font-size:11px} .hot.js-open.off[style*="top:67.7%"]{border-radius:10px} .hot.js-open.off[style*="top:57.9%"]{box-shadow:0 0 0 2px #5B5B65,0 0 9px 9px #0D0406}
+.hot.js-open.off.s{font-size:11px} .hot.js-open.off[style*="top:67.7%"]{border-radius:10px}
 .hot.js-open.off::after{content:none}
 .dim.mid{z-index:40;align-items:center;padding:20px}
 .shut{width:100%;max-width:340px;box-sizing:border-box;background:var(--paper);color:var(--ink);border-radius:20px;padding:30px 22px 22px;text-align:center}
@@ -186,9 +186,9 @@ form{display:flex;flex-direction:column;gap:18px}
 </style>
 
 <main class="col" id="top">
-  <div class="sec"><img src="img/s01.png" width="780" height="117" alt="playup partners × soullabs">
+  <div class="sec"><img src="img/s01-closed.png" width="780" height="117" alt="playup partners × soullabs">
     <button class="hot js-open" style="left:71.3%;top:27.4%;width:14.9%;height:44.4%" aria-label="무료 세미나 신청"></button></div>
-  <div class="sec"><img src="img/s02.png" width="780" height="1614" alt="정부지원사업 러닝 메이트 1기. 브로커 말고 내 손으로 끝내는 지름길입니다. 누적 선정금액 477억, 누적 투자 387억, 4주 과정.">
+  <div class="sec"><img src="img/s02-closed.png" width="780" height="1614" alt="정부지원사업 러닝 메이트 1기. 브로커 말고 내 손으로 끝내는 지름길입니다. 누적 선정금액 477억, 누적 투자 387억, 4주 과정.">
     <button class="hot js-open" style="left:17.9%;top:85.7%;width:64.1%;height:6.5%" aria-label="1기 무료 세미나 신청하기"></button></div>
   <div class="band mq" data-speed="26" aria-label="모두의 창업 프로젝트, 초기창업패키지, 창업중심대학, TIPS, 창업도약패키지, 수출바우처, R&D 디딤돌">
     <div class="mq-track"><span>모두의 창업 프로젝트</span><span>초기창업패키지</span><span>창업중심대학</span><span>TIPS</span><span>창업도약패키지</span><span>수출바우처</span><span>R&amp;D 디딤돌</span></div></div>
@@ -254,10 +254,10 @@ form{display:flex;flex-direction:column;gap:18px}
     <p class="lv-sub" id="tm-sub">회당 20명 · 1기 1월 13일 개강</p>
     <button type="button" class="lv-btn js-open">0강 무료 세미나 신청하기</button>
   </section>
-  <div class="sec"><img src="img/s23.png" width="780" height="1414" loading="lazy" alt="1기 모집. 하루 6,600원, 한 달 198,000원 꼴, 전 과정 250만원. 수·일 오후, 서초 오프라인. 1기 정원 30명, 1월 13일 개강.">
+  <div class="sec"><img src="img/s23-closed.png" width="780" height="1414" loading="lazy" alt="1기 모집. 하루 6,600원, 한 달 198,000원 꼴, 전 과정 250만원. 수·일 오후, 서초 오프라인. 1기 정원 30명, 1월 13일 개강.">
     <button class="hot js-open" style="left:12.3%;top:67.7%;width:75.4%;height:7%" aria-label="1기 무료 세미나 신청하기"></button>
     <button class="hot js-kakao" style="left:12.3%;top:75.8%;width:75.4%;height:6.5%" aria-label="카카오톡으로 물어보기"></button></div>
-  <div class="sec"><img src="img/s24.png" width="780" height="963" loading="lazy" alt="창업은 망설이면 집니다. 브로커 없이, 내 손으로.">
+  <div class="sec"><img src="img/s24-closed.png" width="780" height="963" loading="lazy" alt="창업은 망설이면 집니다. 브로커 없이, 내 손으로.">
     <button class="hot js-open" style="left:16.7%;top:57.9%;width:66.7%;height:11.2%" aria-label="1기 무료 세미나 신청하기"></button>
     <button class="hot js-kakao" style="left:24.4%;top:72.5%;width:51.3%;height:9.6%" aria-label="카카오톡 문의"></button></div>
   <div class="sec"><img src="img/s25.png" width="780" height="550" loading="lazy" alt="playup partners. 고객상담 010-2412-7836, contact@playup-partners.com, 서울 서초구 효령로 418, 3층.">
@@ -473,6 +473,8 @@ form{display:flex;flex-direction:column;gap:18px}
   $("#shut-ok").addEventListener("click",closeShut);
   shut.addEventListener("click",function(e){ if(e.target===shut) closeShut(); });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!shut.hidden) closeShut(); });
+  // *-closed.png: 빨간 신청 버튼을 지운 그림. 다시 열면 원래 그림으로 돌린다.
+  if(!CONFIG.CLOSED) $$('img[src$="-closed.png"]').forEach(function(i){ i.src=i.getAttribute("src").replace("-closed",""); });
   if(CONFIG.CLOSED){
     $$(".js-open").forEach(function(b){ var s=b.classList.contains("hot")&&b.offsetWidth<100; b.disabled=true; b.classList.add("off"); if(s) b.classList.add("s"); b.textContent=s?"마감":"조기마감"; b.setAttribute("aria-label","무료 세미나 조기마감"); });
     openShut();
