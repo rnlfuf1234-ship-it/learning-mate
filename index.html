@@ -95,8 +95,8 @@ a.lv-btn{display:inline-block;text-decoration:none}
 
 /* 조기마감: CONFIG.CLOSED 가 true 일 때만 쓴다 */
 .js-open.off{cursor:not-allowed;background:#5B5B65;color:#fff;box-shadow:none}
-.hot.js-open.off{display:grid;place-items:center;font:900 16px var(--font);white-space:nowrap}
-.hot.js-open.off.s{font-size:11px} .hot.js-open.off[style*="top:67.7%"]{border-radius:10px;outline:1px solid #5B5B65}
+.hot.js-open.off{box-shadow:0 0 0 2px #5B5B65;display:grid;place-items:center;font:900 16px var(--font);white-space:nowrap}
+.hot.js-open.off.s{font-size:11px} .hot.js-open.off[style*="top:67.7%"]{border-radius:10px} .hot.js-open.off[style*="top:57.9%"]{box-shadow:0 0 0 2px #5B5B65,0 0 9px 9px #0D0406}
 .hot.js-open.off::after{content:none}
 .dim.mid{z-index:40;align-items:center;padding:20px}
 .shut{width:100%;max-width:340px;box-sizing:border-box;background:var(--paper);color:var(--ink);border-radius:20px;padding:30px 22px 22px;text-align:center}
